@@ -1,14 +1,10 @@
 import re
 import sys
+from math import sumprod
 
 
-def votes(weights: list[int], votes: list[int]) -> int:
-    total: int = 0
-    tuples: list[tuple[int, int]] = list(zip(weights, votes))
-    for i, (w, v) in enumerate(tuples):
-        total += w ** (len(weights) - i - 1) * v
-
-    return total
+def multipliers(weights: list[int]) -> list[int]:
+    return [w ** (len(weights) - i - 1) for i, w in enumerate(weights)]
 
 
 grand_total = 0
@@ -21,6 +17,6 @@ with open(sys.argv[1], "r") as file:
             w.extend(w)
         w = w[-len(v) :]
         v = list(map(int, v))
-        grand_total += votes(w, v)
+        grand_total += sumprod(multipliers(w), v)
 
 print(grand_total)
